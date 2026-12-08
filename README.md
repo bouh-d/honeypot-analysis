@@ -123,9 +123,9 @@ correspondance ATT&CK dans [docs/mitre-attck.md](docs/mitre-attck.md).
 
 ## Données ouvertes
 
-Les journaux complets sont publiés sous licence CC BY 4.0 : 5 462 263 événements
-du 1er avril au 1er octobre 2026, en archives mensuelles jointes à une
-[release](https://github.com/bouh-d/honeypot-analysis/releases/tag/donnees-2026-04-01-au-2026-10-01). L'adresse du serveur y est remplacée partout, y compris là où
+Les journaux complets sont publiés sous licence CC BY 4.0 : 7 997 315 événements
+du 1er avril au 7 décembre 2026, en archives mensuelles jointes à une
+[release](https://github.com/bouh-d/honeypot-analysis/releases/tag/donnees-2026-04-01-au-2026-12-07). L'adresse du serveur y est remplacée partout, y compris là où
 des outils d'attaque l'avaient injectée. Tout le reste est publié tel
 qu'enregistré, adresses IP sources comprises. À partir de ces seuls fichiers,
 `analyse.py` retrouve à l'identique les chiffres ci-dessus.

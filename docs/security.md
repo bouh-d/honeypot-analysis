@@ -139,7 +139,10 @@ supervision, durci, obtient 3,8.
 
 Sur une machine à 1 Go de RAM dont le processus occupe déjà environ 290 Mo,
 l'absence de `MemoryMax` signifie qu'une fuite ou une charge anormale peut
-emporter la machine entière.
+emporter la machine entière. Le cas s'est présenté le 30 octobre : le processus
+est monté à 580 Mo et le noyau l'a tué, deux fois. La machine est restée
+accessible, mais c'est le noyau qui a choisi quoi arrêter, pas la
+configuration.
 
 ### Aucun pare-feu local, trafic sortant libre
 

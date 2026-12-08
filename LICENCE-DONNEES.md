@@ -11,7 +11,7 @@ Texte complet : https://creativecommons.org/licenses/by/4.0/legalcode.fr
 Vous pouvez les copier, les redistribuer, les transformer et les réutiliser, y
 compris à des fins commerciales, à condition de citer la source :
 
-> bouh-d, *Honeypot SSH Cowrie : journaux du 1er avril au 1er octobre 2026*,
+> bouh-d, *Honeypot SSH Cowrie : journaux du 1er avril au 7 décembre 2026*,
 > https://github.com/bouh-d/honeypot-analysis, licence CC BY 4.0.
 
 Le contenu et les transformations appliquées sont décrits dans

@@ -1,5 +1,20 @@
 # Journal de bord
 
+## 8 décembre 2026 — Données jusqu'au 7 décembre
+
+- Nouvelle release : 7 997 315 événements du 1er avril au 7 décembre, en neuf
+  archives mensuelles. Celle du 2 octobre reste en ligne.
+- Export relancé sur toute la période. Les archives d'avril à septembre sont
+  identiques, octet pour octet, à celles déjà publiées.
+- L'adresse du serveur est apparue dans un nouveau champ : 210 tentatives
+  l'utilisaient comme nom d'utilisateur. L'export la remplace là aussi, et les
+  archives n'en contiennent aucune occurrence.
+- 30 octobre vers 20 h : Cowrie tué deux fois par le noyau, faute de mémoire,
+  pendant une rafale venue surtout d'une adresse. Relancé chaque fois par
+  systemd en dix secondes. Détail dans [docs/exploitation.md](docs/exploitation.md).
+- Disque à 79 % le 8 décembre, juste sous le seuil de compression automatique.
+  Journaux compressés à la main avant l'export : 54 %.
+
 ## 2 octobre 2026 — Publication des données
 
 - Journaux du 1er avril au 1er octobre 2026 publiés en données ouvertes, sous
