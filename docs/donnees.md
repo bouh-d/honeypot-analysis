@@ -7,10 +7,10 @@ des fins commerciales, à condition de citer la source.
 ## Téléchargement
 
 Les fichiers sont joints à une *release* GitHub plutôt que versionnés dans le
-dépôt : 186 Mo de fichiers compressés alourdiraient chaque clonage, pour
+dépôt : 197 Mo de fichiers compressés alourdiraient chaque clonage, pour
 toujours.
 
-[Release `donnees-2026-04-01-au-2026-12-07`](https://github.com/bouh-d/honeypot-analysis/releases/tag/donnees-2026-04-01-au-2026-12-07)
+[Release `donnees-2026-04-01-au-2026-12-19`](https://github.com/bouh-d/honeypot-analysis/releases/tag/donnees-2026-04-01-au-2026-12-19)
 
 | Fichier | Contenu | Événements |
 |---|---|---:|
@@ -22,7 +22,7 @@ toujours.
 | `cowrie-2026-09.tar` | septembre, panne incluse | 941 342 |
 | `cowrie-2026-10.tar` | octobre | 1 225 917 |
 | `cowrie-2026-11.tar` | novembre | 1 148 403 |
-| `cowrie-2026-12.tar` | 1er au 7 décembre | 227 964 |
+| `cowrie-2026-12.tar` | 1er au 19 décembre | 845 646 |
 | `SHA256SUMS` | empreintes des archives | |
 
 ```bash
@@ -34,20 +34,22 @@ Chaque archive contient un fichier par jour, `cowrie.json.AAAA-MM-JJ.gz` : un
 événement JSON par ligne, compressé avec gzip. C'est le format qu'écrit Cowrie,
 décrit dans [logging.md](logging.md).
 
-La [première release](https://github.com/bouh-d/honeypot-analysis/releases/tag/donnees-2026-04-01-au-2026-10-01), arrêtée au 1er octobre, reste en ligne. Ses archives
-d'avril à septembre sont identiques, octet pour octet, à celles de la nouvelle ;
-seule celle d'octobre, qui ne contenait que le 1er, a changé.
+Les releases précédentes, arrêtées au
+[1er octobre](https://github.com/bouh-d/honeypot-analysis/releases/tag/donnees-2026-04-01-au-2026-10-01) et au
+[7 décembre](https://github.com/bouh-d/honeypot-analysis/releases/tag/donnees-2026-04-01-au-2026-12-07), restent en ligne. Leurs
+archives des mois complets sont identiques, octet pour octet, à celles de la
+nouvelle ; seule celle du dernier mois, alors incomplet, a changé.
 
 ## Ce que contient le jeu
 
 | | |
 |---|---|
-| Période | du 1er avril au 7 décembre 2026 inclus, 251 jours, heures UTC |
-| Événements | 7 997 315 |
-| Connexions | 1 210 833 |
-| Adresses IP sources distinctes | 25 718 |
-| Tentatives d'authentification | 1 152 157 |
-| Commandes saisies | 694 773 |
+| Période | du 1er avril au 19 décembre 2026 inclus, 263 jours, heures UTC |
+| Événements | 8 614 997 |
+| Connexions | 1 299 564 |
+| Adresses IP sources distinctes | 26 719 |
+| Tentatives d'authentification | 1 213 193 |
+| Commandes saisies | 787 980 |
 | Capteur | un seul : Cowrie 2.9.16, SSH sur le port 22, VPS en Allemagne |
 
 Tous les types d'événements de Cowrie sont présents : connexions, bannières et
@@ -64,9 +66,9 @@ Trois transformations, et aucune autre. Elles sont faites par
 la documentation (RFC 5737). Le remplacement porte sur tous les champs, pas
 seulement sur l'adresse de destination : certains outils d'attaque injectent
 l'adresse visée ailleurs. Sur la période, elle a été remplacée dans
-223 bannières de clients SSH, 210 tentatives où elle servait de nom
+236 bannières de clients SSH, 240 tentatives où elle servait de nom
 d'utilisateur, 14 mots de passe essayés et 3 commandes, en plus des
-1 210 833 connexions.
+1 299 564 connexions.
 
 **Les champs `message`, `sensor` et `uuid` sont retirés.** `message` recopie les
 autres champs sous forme de texte, adresse du capteur comprise. `sensor` et
@@ -83,7 +85,7 @@ et mots de passe essayés, commandes, URL de téléchargement, empreintes.
 
 | | Raison |
 |---|---|
-| Les binaires capturés, 316 au 8 décembre | programmes malveillants actifs ; leurs empreintes SHA-256 sont dans les événements |
+| Les binaires capturés, 330 au 20 décembre | programmes malveillants actifs ; leurs empreintes SHA-256 sont dans les événements |
 | Les transcriptions de terminal | elles montrent l'adresse du capteur : le faux `ifconfig` de Cowrie l'affiche, et des attaquants la tapent eux-mêmes |
 | Le journal applicatif `cowrie.log` | doublon du JSON, en texte, adresse du capteur comprise |
 | Les fichiers `archive_*.json.gz` | doublons intégraux des fichiers quotidiens |
@@ -142,7 +144,7 @@ Ce contrôle a été fait avant publication.
 
 ## Citer
 
-> bouh-d, *Honeypot SSH Cowrie : journaux du 1er avril au 7 décembre 2026*,
+> bouh-d, *Honeypot SSH Cowrie : journaux du 1er avril au 19 décembre 2026*,
 > https://github.com/bouh-d/honeypot-analysis, licence CC BY 4.0.
 
 ## Publier une nouvelle période
@@ -160,4 +162,4 @@ python3 analyse/exporter.py /home/cowrie/cowrie/var/log/cowrie \
 Les archives sont reproductibles : à journaux identiques, l'export redonne les
 mêmes octets, donc les mêmes empreintes. Comparer le nouveau `SHA256SUMS` à
 celui de la release précédente vérifie que les mois déjà publiés n'ont pas
-bougé. C'est ce qui a été fait le 8 décembre.
+bougé. C'est ce qui a été fait le 8 et le 20 décembre.

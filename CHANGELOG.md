@@ -1,5 +1,17 @@
 # Journal de bord
 
+## 20 décembre 2026 — Données jusqu'au 19 décembre
+
+- Nouvelle release : 8 614 997 événements du 1er avril au 19 décembre, en neuf
+  archives mensuelles. Celles d'avril à novembre sont identiques, octet pour
+  octet, à celles de la release du 8 décembre.
+- Aucune occurrence de l'adresse du serveur dans les archives. Elle a été
+  remplacée dans 30 noms d'utilisateur et 13 bannières de plus depuis le
+  7 décembre.
+- Pas d'incident depuis le 8 décembre, hormis les redémarrages de quelques
+  secondes liés aux mises à jour automatiques.
+- Le serveur reste en service : la collecte continue.
+
 ## 8 décembre 2026 — Données jusqu'au 7 décembre
 
 - Nouvelle release : 7 997 315 événements du 1er avril au 7 décembre, en neuf
