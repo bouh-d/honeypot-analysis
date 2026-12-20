@@ -9,6 +9,7 @@ import exporter
 # Adresse fictive tirée d'une plage de documentation : le vrai capteur n'apparaît
 # jamais dans le dépôt.
 CAPTEUR = "198.51.100.77"
+POSTE_DE_TEST = "198.51.100.200"
 
 
 def motif():
@@ -108,10 +109,36 @@ def test_export_ecarte_les_lignes_illisibles(tmp_path):
         ],
     )
     destination = str(tmp_path / "sortie.gz")
-    assert exporter.exporter_fichier(source, destination, motif()) == (1, 3)
+    assert exporter.exporter_fichier(source, destination, motif()) == (1, 3, 0)
     with gzip.open(destination, "rt", encoding="utf-8") as f:
         lignes = f.read().splitlines()
     assert lignes == ['{"eventid":"cowrie.session.connect","dst_ip":"192.0.2.1"}']
+
+
+def test_export_retire_mes_sessions_de_test(tmp_path):
+    """Mes essais de mise en service ne sont pas des attaques : ils ne sortent pas."""
+    attaque = {"eventid": "cowrie.login.failed", "src_ip": "203.0.113.9"}
+    source = _journal(
+        tmp_path,
+        [
+            json.dumps({"eventid": "cowrie.session.connect", "src_ip": POSTE_DE_TEST}),
+            json.dumps(attaque),
+            json.dumps(
+                {
+                    "eventid": "cowrie.login.success",
+                    "src_ip": POSTE_DE_TEST,
+                    "password": "un vrai mot de passe",
+                }
+            ),
+        ],
+    )
+    destination = str(tmp_path / "sortie.gz")
+    comptes = exporter.exporter_fichier(
+        source, destination, motif(), frozenset({POSTE_DE_TEST})
+    )
+    assert comptes == (1, 0, 2)
+    with gzip.open(destination, "rt", encoding="utf-8") as f:
+        assert [json.loads(ligne) for ligne in f] == [attaque]
 
 
 def test_aucune_trace_du_capteur_dans_la_sortie(tmp_path):

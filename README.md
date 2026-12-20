@@ -123,12 +123,14 @@ correspondance ATT&CK dans [docs/mitre-attck.md](docs/mitre-attck.md).
 
 ## Données ouvertes
 
-Les journaux complets sont publiés sous licence CC BY 4.0 : 8 614 997 événements
+Les journaux complets sont publiés sous licence CC BY 4.0 : 8 614 933 événements
 du 1er avril au 19 décembre 2026, en archives mensuelles jointes à une
 [release](https://github.com/bouh-d/honeypot-analysis/releases/tag/donnees-2026-04-01-au-2026-12-19). L'adresse du serveur y est remplacée partout, y compris là où
-des outils d'attaque l'avaient injectée. Tout le reste est publié tel
-qu'enregistré, adresses IP sources comprises. À partir de ces seuls fichiers,
-`analyse.py` retrouve à l'identique les chiffres ci-dessus.
+des outils d'attaque l'avaient injectée, et les huit sessions de test ouvertes le
+premier jour pour vérifier le honeypot en sont retirées. Tout le reste est
+publié tel qu'enregistré, adresses IP sources comprises. À partir de ces seuls
+fichiers, `analyse.py` retrouve les chiffres ci-dessus, à ces huit sessions
+près.
 
 Contenu, transformations, limites et citation :
 [docs/donnees.md](docs/donnees.md).

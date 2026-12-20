@@ -14,7 +14,7 @@ toujours.
 
 | Fichier | Contenu | Événements |
 |---|---|---:|
-| `cowrie-2026-04.tar` | 1er au 30 avril | 411 611 |
+| `cowrie-2026-04.tar` | 1er au 30 avril | 411 547 |
 | `cowrie-2026-05.tar` | mai | 521 538 |
 | `cowrie-2026-06.tar` | juin | 943 447 |
 | `cowrie-2026-07.tar` | juillet | 1 238 729 |
@@ -40,16 +40,19 @@ Les releases précédentes, arrêtées au
 archives des mois complets sont identiques, octet pour octet, à celles de la
 nouvelle ; seule celle du dernier mois, alors incomplet, a changé.
 
+L'archive d'avril a été remplacée le 20 décembre 2026 dans les trois releases,
+avec leur `SHA256SUMS`, pour en retirer les sessions de test décrites plus bas.
+
 ## Ce que contient le jeu
 
 | | |
 |---|---|
 | Période | du 1er avril au 19 décembre 2026 inclus, 263 jours, heures UTC |
-| Événements | 8 614 997 |
-| Connexions | 1 299 564 |
-| Adresses IP sources distinctes | 26 719 |
-| Tentatives d'authentification | 1 213 193 |
-| Commandes saisies | 787 980 |
+| Événements | 8 614 933 |
+| Connexions | 1 299 556 |
+| Adresses IP sources distinctes | 26 717 |
+| Tentatives d'authentification | 1 213 187 |
+| Commandes saisies | 787 972 |
 | Capteur | un seul : Cowrie 2.9.16, SSH sur le port 22, VPS en Allemagne |
 
 Tous les types d'événements de Cowrie sont présents : connexions, bannières et
@@ -58,7 +61,7 @@ fichiers avec leur empreinte SHA-256, demandes de tunnel et leur contenu.
 
 ## Ce qui a été modifié
 
-Trois transformations, et aucune autre. Elles sont faites par
+Quatre transformations, et aucune autre. Elles sont faites par
 [`analyse/exporter.py`](../analyse/exporter.py), testé dans
 [`tests/test_exporter.py`](../tests/test_exporter.py).
 
@@ -68,7 +71,14 @@ seulement sur l'adresse de destination : certains outils d'attaque injectent
 l'adresse visée ailleurs. Sur la période, elle a été remplacée dans
 236 bannières de clients SSH, 240 tentatives où elle servait de nom
 d'utilisateur, 14 mots de passe essayés et 3 commandes, en plus des
-1 299 564 connexions.
+1 299 556 connexions.
+
+**Les sessions de test sont retirées.** Le 1er avril, jour de la mise en
+service, huit sessions ont été ouvertes depuis deux adresses pour vérifier que
+le honeypot répondait : 64 événements, dont six authentifications et huit
+commandes. Ce ne sont pas des attaques, et elles ne figurent pas dans le jeu. Le
+premier événement publié est la première connexion venue d'ailleurs, à
+10 h 50 UTC.
 
 **Les champs `message`, `sensor` et `uuid` sont retirés.** `message` recopie les
 autres champs sous forme de texte, adresse du capteur comprise. `sensor` et
@@ -128,10 +138,13 @@ la recherche.
 
 ## Retrouver les résultats publiés
 
-Le rapport s'arrête au 24 septembre, avant la panne. À partir des fichiers
-extraits, la commande suivante redonne à l'identique
-[`resultats/stats-2026-04-01_2026-09-24.json`](../resultats/stats-2026-04-01_2026-09-24.json),
-date de génération mise à part :
+Le rapport s'arrête au 24 septembre, avant la panne. Il a été calculé sur les
+journaux bruts, sessions de test comprises. À partir des fichiers extraits, la
+commande suivante redonne donc
+[`resultats/stats-2026-04-01_2026-09-24.json`](../resultats/stats-2026-04-01_2026-09-24.json)
+à ces huit sessions près : 824 793 connexions au lieu de 824 801, 809 397
+tentatives d'authentification au lieu de 809 403, 363 356 commandes au lieu de
+363 364 et 17 786 adresses au lieu de 17 788.
 
 ```bash
 python3 analyse/analyse.py \
@@ -140,7 +153,10 @@ python3 analyse/analyse.py \
     -o stats.json
 ```
 
-Ce contrôle a été fait avant publication.
+Ce contrôle a été fait avant publication, le 2 octobre : le fichier ressortait
+alors à l'identique, date de génération mise à part. Il a été refait le
+20 décembre après le retrait des sessions de test, et l'écart tient à elles
+seules.
 
 ## Citer
 
@@ -149,17 +165,22 @@ Ce contrôle a été fait avant publication.
 
 ## Publier une nouvelle période
 
-Sur le serveur, l'adresse du capteur étant passée en argument pour ne jamais
-figurer dans le dépôt. On réexporte toute la période, jusqu'au dernier jour
-complet :
+Sur le serveur. L'adresse du capteur et celles des postes de test sont passées
+en argument, pour ne jamais figurer dans le dépôt ; `--adresse-test` se répète
+autant de fois qu'il y a d'adresses. On réexporte toute la période, jusqu'au
+dernier jour complet :
 
 ```bash
 python3 analyse/exporter.py /home/cowrie/cowrie/var/log/cowrie \
     --adresse-capteur <adresse du serveur> \
+    --adresse-test <adresse d'un poste de test> \
     --debut 2026-04-01 --fin <dernier jour complet> -o /tmp/export --par-mois
 ```
 
 Les archives sont reproductibles : à journaux identiques, l'export redonne les
 mêmes octets, donc les mêmes empreintes. Comparer le nouveau `SHA256SUMS` à
 celui de la release précédente vérifie que les mois déjà publiés n'ont pas
-bougé. C'est ce qui a été fait le 8 et le 20 décembre.
+bougé. C'est ce qui a été fait le 8 et le 20 décembre. Une seule archive a changé
+depuis sa première publication : celle d'avril, le 20 décembre, quand les
+sessions de test en ont été retirées. Elle ne diffère de l'ancienne que par ces
+64 lignes.

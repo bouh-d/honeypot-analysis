@@ -3,22 +3,26 @@
 
     python3 exporter.py /home/cowrie/cowrie/var/log/cowrie \\
         --adresse-capteur <adresse du serveur> \\
+        --adresse-test <adresse du poste de test> \\
         --debut 2026-04-01 --fin 2026-10-01 -o /tmp/export --par-mois
 
-Chaque fichier quotidien de la période est recopié après trois traitements :
+Chaque fichier quotidien de la période est recopié après quatre traitements :
 
 - l'adresse du capteur est remplacée partout par 192.0.2.1, une adresse
   réservée à la documentation (RFC 5737). Partout, car certains outils
   d'attaque l'injectent dans leur bannière, leurs mots de passe ou leurs
   commandes ;
+- mes propres sessions de test sont retirées : je les ai ouvertes pour vérifier
+  le honeypot à sa mise en service, ce ne sont pas des attaques ;
 - les champs message, sensor et uuid sont retirés. Le premier recopie les
   autres champs sous forme de texte, adresse du capteur comprise ; les deux
   autres sont constants et propres à l'installation ;
 - les lignes illisibles, écrites au moment d'un arrêt ou d'un disque plein,
   sont écartées et comptées.
 
-L'adresse du capteur n'est jamais écrite dans ce fichier : elle est passée en
-argument, pour ne pas figurer dans le dépôt public.
+Ni l'adresse du capteur ni celle du poste de test ne sont écrites dans ce
+fichier : elles sont passées en argument, pour ne pas figurer dans le dépôt
+public.
 
 Les fichiers produits gardent le nom des fichiers quotidiens de Cowrie, si bien
 qu'analyse.py les relit directement. Les archives sont reproductibles : à
@@ -92,10 +96,17 @@ def fichiers_de_la_periode(
 
 
 def exporter_fichier(
-    source: str, destination: str, motif: re.Pattern[str]
-) -> tuple[int, int]:
-    """Écrit la version publiable d'un fichier ; renvoie (écrits, écartés)."""
-    ecrits = ecartes = 0
+    source: str,
+    destination: str,
+    motif: re.Pattern[str],
+    postes_de_test: frozenset[str] = frozenset(),
+) -> tuple[int, int, int]:
+    """Écrit la version publiable d'un fichier.
+
+    Renvoie le nombre d'événements écrits, de lignes illisibles écartées et
+    d'événements de test retirés.
+    """
+    ecrits = ecartes = retires = 0
     # mtime=0 et nom vide dans l'en-tête gzip : la sortie ne dépend que du
     # contenu, ce qui rend les archives reproductibles.
     with ouvrir(source) as entree, open(destination, "wb") as brut:
@@ -112,6 +123,9 @@ def exporter_fichier(
                 if not isinstance(evenement, dict):
                     ecartes += 1
                     continue
+                if evenement.get("src_ip") in postes_de_test:
+                    retires += 1
+                    continue
                 texte = json.dumps(
                     nettoyer(evenement, motif),
                     ensure_ascii=False,
@@ -119,7 +133,7 @@ def exporter_fichier(
                 )
                 sortie.write((texte + "\n").encode("utf-8"))
                 ecrits += 1
-    return ecrits, ecartes
+    return ecrits, ecartes, retires
 
 
 def archiver_par_mois(fichiers: list[tuple[date, str]], dossier: str) -> list[str]:
@@ -161,6 +175,12 @@ def main() -> int:
         required=True,
         help="adresse IP publique du honeypot à masquer",
     )
+    parseur.add_argument(
+        "--adresse-test",
+        action="append",
+        default=[],
+        help="adresse d'un poste qui a servi à tester le honeypot (répétable)",
+    )
     parseur.add_argument("--debut", required=True, type=date.fromisoformat)
     parseur.add_argument("--fin", required=True, type=date.fromisoformat)
     parseur.add_argument("-o", "--sortie", required=True, help="dossier de destination")
@@ -181,14 +201,18 @@ def main() -> int:
     jours = os.path.join(args.sortie, "jours")
     os.makedirs(jours, exist_ok=True)
     motif = motif_adresse(args.adresse_capteur)
+    postes_de_test = frozenset(args.adresse_test)
 
     exportes = []
-    total_ecrits = total_ecartes = 0
+    total_ecrits = total_ecartes = total_retires = 0
     for jour, source in fichiers:
         destination = os.path.join(jours, f"cowrie.json.{jour}.gz")
-        ecrits, ecartes = exporter_fichier(source, destination, motif)
+        ecrits, ecartes, retires = exporter_fichier(
+            source, destination, motif, postes_de_test
+        )
         total_ecrits += ecrits
         total_ecartes += ecartes
+        total_retires += retires
         exportes.append((jour, destination))
         if ecartes:
             journal.warning("%s : %d ligne(s) illisible(s) écartée(s)", jour, ecartes)
@@ -199,6 +223,8 @@ def main() -> int:
         total_ecrits,
         total_ecartes,
     )
+    if total_retires:
+        journal.info("%d événements de test retirés", total_retires)
 
     if args.par_mois:
         archives = archiver_par_mois(exportes, args.sortie)

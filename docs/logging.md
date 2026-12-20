@@ -141,8 +141,8 @@ laissé des écritures partielles, décrites dans [exploitation.md](exploitation
 | agrégats `resultats/*.json` | versionnés dans ce dépôt |
 
 Les journaux bruts restent sur le serveur. Ce qui est publié en est une copie
-préparée par `analyse/exporter.py` : adresse du capteur masquée, champs
-redondants retirés, lignes illisibles écartées. Elle est décrite dans
-[donnees.md](donnees.md). Les agrégats, eux, sont versionnés dans le dépôt : ils
-pèsent une quinzaine de kilo-octets et restent comparables d'une période à
-l'autre.
+préparée par `analyse/exporter.py` : adresse du capteur masquée, sessions de
+test et champs redondants retirés, lignes illisibles écartées. Elle est décrite
+dans [donnees.md](donnees.md). Les agrégats, eux, sont versionnés dans le
+dépôt : ils pèsent une quinzaine de kilo-octets et restent comparables d'une
+période à l'autre.

@@ -1,5 +1,19 @@
 # Journal de bord
 
+## 20 décembre 2026 — Sessions de test retirées des données
+
+- Les huit sessions ouvertes le 1er avril pour vérifier le honeypot à sa mise en
+  service ne sont plus dans le jeu publié : 64 événements, qui n'étaient pas des
+  attaques. Le premier événement publié est désormais la première connexion
+  venue d'ailleurs, à 10 h 50 UTC.
+- `analyse/exporter.py` reçoit pour cela l'adresse des postes de test en
+  argument, avec `--adresse-test`, comme il reçoit celle du serveur.
+- L'archive d'avril et `SHA256SUMS` sont remplacés dans les trois releases.
+  L'archive ne diffère de l'ancienne que par ces 64 lignes, et les autres n'ont
+  pas changé.
+- Le jeu compte donc 8 614 933 événements au 19 décembre. Le rapport, calculé
+  avant ce retrait, inclut encore ces sessions : 8 connexions sur 824 801.
+
 ## 20 décembre 2026 — Données jusqu'au 19 décembre
 
 - Nouvelle release : 8 614 997 événements du 1er avril au 19 décembre, en neuf
